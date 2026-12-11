@@ -150,16 +150,16 @@ Foundational distributed systems knowledge that directly applies to:
 </details>
 
 <details>
-<summary><b>🏛️ Day 03 — Database Design & Sharding</b></summary>
+<summary><b>🏛️ Day 03 — Database Design, LLD Schema Patterns & Sharding</b></summary>
 
-**Theory:** [`theory/database_design/database_design.md`](theory/database_design/database_design.md) · **Code:** [`code/database_design/sharding_example/`](code/database_design/sharding_example/)
+**Theory:** [`theory/database_design/database_design.md`](theory/database_design/database_design.md) · **LLD Deep-Dive:** [`theory/database_design/db_lld_schema_patterns.md`](theory/database_design/db_lld_schema_patterns.md) · **Code:** [`code/database_design/sharding_example/`](code/database_design/sharding_example/)
 
 | Concept | Detail |
 |---|---|
 | SQL vs NoSQL | ACID vs BASE — when to pick which |
-| Replication | Leader-Follower, Multi-Leader, Leaderless (Dynamo-style) |
-| Sharding Strategies | Hash-based, Range-based, Directory-based |
-| Hot Partition Problem | Consistent Hashing, Virtual Nodes |
+| Table Relationships (LLD) | 1:1, 1:N, M:N Junctions, Self-Referencing, Polymorphic Associations |
+| Schema & Counter Patterns | Ephemeral 24h partitions, Soft deletes, Idempotent & Sharded Counters |
+| Replication & Sharding | Leader-Follower, Hash/Range Sharding, Consistent Hashing |
 
 </details>
 

@@ -22,7 +22,7 @@ This directory contains comprehensive theoretical notes, deep-dives, architectur
 |:---:|:---|:---|:---|
 | **01** | **Servers & Load Balancers** | [`theory/load_balancer/load_balancer.md`](./load_balancer/load_balancer.md) | [`code/load_balancer/`](../code/load_balancer/) |
 | **02** | **Caching Strategies** | [`theory/caching/caching_strategies.md`](./caching/caching_strategies.md) | [`code/caching/redis_cache_example/`](../code/caching/redis_cache_example/) |
-| **03** | **Database Design & Sharding** | [`theory/database_design/database_design.md`](./database_design/database_design.md) | [`code/database_design/sharding_example/`](../code/database_design/sharding_example/) |
+| **03** | **Database Design, LLD Schema Patterns & Sharding** | [`database_design.md`](./database_design/database_design.md) · [`db_lld_schema_patterns.md`](./database_design/db_lld_schema_patterns.md) | [`code/database_design/sharding_example/`](../code/database_design/sharding_example/) |
 | **04** | **API Gateway & Microservices** | [`theory/api_gateway_microservices/api_gateway_microservices.md`](./api_gateway_microservices/api_gateway_microservices.md) | [`code/api_gateway_microservices/api_gateway_example/`](../code/api_gateway_microservices/api_gateway_example/) |
 | **05** | **Authentication & Authorization** | [`theory/authentication_authorization/authentication_authorization.md`](./authentication_authorization/authentication_authorization.md) | [`code/authentication_authorization/jwt_example/`](../code/authentication_authorization/jwt_example/) |
 | **06** | **Rate Limiting & Throttling** | [`theory/rate_limiter/rate_limiter.md`](./rate_limiter/rate_limiter.md) | [`code/rate_limiter/rate_limiter_example/`](../code/rate_limiter/rate_limiter_example/) |
