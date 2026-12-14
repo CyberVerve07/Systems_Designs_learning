@@ -136,16 +136,16 @@ Foundational distributed systems knowledge that directly applies to:
 </details>
 
 <details>
-<summary><b>🗄️ Day 02 — Caching Strategies</b></summary>
+<summary><b>🗄️ Day 02 — Caching Strategies & Redis System Design</b></summary>
 
-**Theory:** [`theory/caching/caching_strategies.md`](theory/caching/caching_strategies.md) · **Code:** [`code/caching/redis_cache_example/`](code/caching/redis_cache_example/)
+**Theory:** [`caching_strategies.md`](theory/caching/caching_strategies.md) · **Redis Deep-Dive:** [`redis_system_design_deep_dive.md`](theory/caching/redis_system_design_deep_dive.md) · **Code:** [`redis_cache_example/`](code/caching/redis_cache_example/) · [`spring_boot_redis_example/`](code/caching/spring_boot_redis_example/)
 
 | Concept | Detail |
 |---|---|
-| Caching Topologies | Client-side, CDN, Server-side, Distributed |
-| Write Strategies | Cache-Aside, Write-Through, Write-Behind, Refresh-Ahead |
-| Eviction Policies | LRU, LFU, FIFO, TTL-based expiry |
-| Failure Patterns | Cache Stampede, Thundering Herd, Cache Poisoning |
+| Redis Internals | Single-threaded Event Loop (`epoll`/`kqueue`), Threaded I/O (6.0+), **16,384 Hash Slots** |
+| Data Structures | SDS String, Hash (`listpack`), ZSET (Skip List + Hash Table), HyperLogLog, Streams |
+| Caching & Eviction | Cache-Aside, Read/Write-Through, Write-Behind, Approximated LRU/LFU |
+| Failure Patterns | Thundering Herd (Mutex + Singleflight), Cache Penetration, Avalanche, Hot Key |
 
 </details>
 
