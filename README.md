@@ -104,6 +104,27 @@ Foundational distributed systems knowledge that directly applies to:
 
 ---
 
+## 🗺️ Production Architecture Map (How Everything Connects)
+
+```mermaid
+flowchart TB
+    Client["Clients (Web / Mobile / WebRTC)"] --> Edge["Edge: Load Balancer (Day 01) + API Gateway (Day 04)"]
+    Edge --> Guard["Auth / JWT (Day 05) + Rate Limiter (Day 06)"]
+    Guard --> Core["Microservices: CQRS / Event Sourcing / Saga / Outbox (Day 11)"]
+    Core --> Lock["Distributed Lock & Fencing Tokens (Day 14)"]
+    Core --> ID["Snowflake ID Generator (Day 08)"]
+    Core --> Stream["Message Queues (Day 07) & Apache Kafka (Day 09)"]
+    Stream --> Notify["Notification Pipeline (Day 10)"]
+    Core --> Cache["Redis Cache & 16,384-Slot Cluster (Day 02)"]
+    Cache --> Hash["Consistent Hashing & vNodes (Day 13)"]
+    Core --> DB["Database Sharding & LLD Patterns (Day 03)"]
+    Edge -.-> Obs["Observability: OpenTelemetry Tracing, RED Metrics & SLOs (Day 15)"]
+    Core -.-> Obs
+    Stream -.-> Obs
+```
+
+---
+
 ## 🌟 Special Highlights
 
 <div align="center">
@@ -236,13 +257,13 @@ Foundational distributed systems knowledge that directly applies to:
 <details>
 <summary><b>🌊 Day 09 — Apache Kafka & Event Streaming</b></summary>
 
-**Theory:** [`theory/kafka/apache_kafka_basics.md`](theory/kafka/apache_kafka_basics.md) · **Code:** [`code/kafka/basic_example/`](code/kafka/basic_example/)
+**Theory:** [`theory/kafka/apache_kafka_basics.md`](theory/kafka/apache_kafka_basics.md) · **Code:** [`basic_example/`](code/kafka/basic_example/) · [`spring_boot_kafka_dlq/`](code/kafka/spring_boot_kafka_dlq/)
 
 | Concept | Detail |
 |---|---|
 | Core Architecture | Brokers, Topics, Partitions, Replication Factor |
-| Producer Semantics | Partition Keys, ordering guarantees, compression |
-| Consumer Mechanics | Offset commit, group rebalancing, lag monitoring |
+| Producer Semantics | Partition Keys, ordering guarantees, `acks=all`, idempotent producer |
+| Consumer & DLQ | Manual offset commit (`MANUAL_IMMEDIATE`), `@RetryableTopic` exponential backoff & Dead Letter Topic |
 | Local Dev | Docker Compose Kafka + Zookeeper setup |
 
 </details>
@@ -262,13 +283,14 @@ Foundational distributed systems knowledge that directly applies to:
 </details>
 
 <details>
-<summary><b>🏗️ Day 11 — Microservices Patterns (CQRS, Saga, Outbox, Circuit Breaker)</b></summary>
+<summary><b>🏗️ Day 11 — Microservices Patterns (CQRS, Event Sourcing, Saga, Outbox, Circuit Breaker)</b></summary>
 
-**Theory:** [`theory/microservices_patterns/`](theory/microservices_patterns/) · **Code:** [`code/microservices_patterns/`](code/microservices_patterns/)
+**Theory:** [`theory/microservices_patterns/`](theory/microservices_patterns/) · [`event_sourcing.md`](theory/microservices_patterns/event_sourcing.md) · **Code:** [`code/microservices_patterns/`](code/microservices_patterns/) · [`spring_boot_event_sourcing/`](code/event_sourcing/spring_boot_event_sourcing/)
 
 | Pattern | Purpose |
 |---|---|
 | **CQRS** | Separate read/write models — optimized query projections |
+| **Event Sourcing** | Append-only Event Store, Optimistic Concurrency, Snapshots & Time-Travel (Spring Boot 3 + JPA) |
 | **Saga** | Distributed transactions without 2PC — Choreography vs Orchestration |
 | **Outbox** | Atomically publish events alongside DB writes (CDC via Debezium) |
 | **Circuit Breaker** | Fail-fast against degraded downstream services |
@@ -290,6 +312,45 @@ Foundational distributed systems knowledge that directly applies to:
 
 </details>
 
+<details>
+<summary><b>🔄 Day 13 — Consistent Hashing & Virtual Nodes</b></summary>
+
+**Theory:** [`theory/consistent_hashing/consistent_hashing.md`](theory/consistent_hashing/consistent_hashing.md) · **Code:** [`code/consistent_hashing/consistent_hashing_example/`](code/consistent_hashing/consistent_hashing_example/)
+
+| Concept | Detail |
+|---|---|
+| Modulo Hashing Failure | Why `hash(key) % N` triggers ~80–90% cache misses on resize |
+| Hash Ring & `TreeMap` | $O(\log(N \cdot V))$ clockwise lookup with wrap-around |
+| Virtual Nodes (vNodes) | Eliminates load skew and spreads node-failure traffic evenly |
+
+</details>
+
+<details>
+<summary><b>🔐 Day 14 — Distributed Locking, Fencing Tokens & Consensus</b></summary>
+
+**Theory:** [`theory/distributed_locking/distributed_locking.md`](theory/distributed_locking/distributed_locking.md) · **Code:** [`code/distributed_locking/distributed_lock_example/`](code/distributed_locking/distributed_lock_example/)
+
+| Concept | Detail |
+|---|---|
+| GC Pause Split-Brain | How a stop-the-world GC pause breaks naive Redis `SET NX EX` locks |
+| Fencing Tokens | Monotonically increasing tokens validated by the Storage/DB layer |
+| Lock Backends | Single Redis vs Redlock vs Raft/Zab (`etcd` / ZooKeeper) |
+
+</details>
+
+<details>
+<summary><b>📡 Day 15 — Production Observability (Tracing, Metrics & SLOs)</b></summary>
+
+**Theory:** [`theory/observability/observability_and_tracing.md`](theory/observability/observability_and_tracing.md) · **Code:** [`code/observability/observability_example/`](code/observability/observability_example/)
+
+| Concept | Detail |
+|---|---|
+| Three Pillars | Metrics (Prometheus), Structured Logs (MDC), Distributed Traces (OpenTelemetry) |
+| Context Propagation | W3C `traceparent` (`TraceId`, `SpanId`) across HTTP & Kafka |
+| Reliability Math | RED & USE methods, SLIs, SLOs, SLAs & Error Budgets |
+
+</details>
+
 ---
 
 ## 🗂️ Repository Structure
@@ -300,7 +361,11 @@ Systems_Designs_learning/
 ├── 📂 theory/                              ← Architecture notes & case studies
 │   ├── load_balancer/
 │   ├── caching/
+│   │   ├── caching_strategies.md
+│   │   └── redis_system_design_deep_dive.md ← Redis internals, 16,384 slots, stampede
 │   ├── database_design/
+│   │   ├── database_design.md
+│   │   └── db_lld_schema_patterns.md      ← LLD relationships, counters & partitions
 │   ├── api_gateway_microservices/
 │   ├── authentication_authorization/
 │   ├── rate_limiter/
@@ -308,8 +373,11 @@ Systems_Designs_learning/
 │   ├── distributed_id_generator/
 │   ├── kafka/
 │   ├── notification_system/
-│   ├── microservices_patterns/            ← CQRS, Saga, Outbox, EDA, Circuit Breaker
+│   ├── microservices_patterns/            ← CQRS, Event Sourcing, Saga, Outbox, EDA, CB
 │   ├── real_time_conferencing/            ← WebRTC + SFU system design
+│   ├── consistent_hashing/                ← Hash Ring & Virtual Nodes
+│   ├── distributed_locking/               ← GC pauses, Fencing Tokens & Consensus
+│   ├── observability/                     ← OpenTelemetry, RED/USE, SLOs
 │   ├── twitter_x_system_design/           ← Case Study: Twitter/X ⭐
 │   │   ├── assets/                        ← HD Architecture diagrams
 │   │   └── README.md
@@ -318,19 +386,28 @@ Systems_Designs_learning/
 │   └── interview_prep/                    ← 100-question production interview bank
 │       └── ecommerce_100_system_design_questions.md
 │
-├── 📂 code/                               ← Working Java implementations (Maven)
+├── 📂 code/                               ← Working Java & Spring Boot modules (Maven)
 │   ├── load_balancer/
-│   ├── caching/redis_cache_example/
+│   ├── caching/
+│   │   ├── redis_cache_example/
+│   │   └── spring_boot_redis_example/     ← Spring Boot 3 Redis patterns
 │   ├── database_design/sharding_example/
 │   ├── api_gateway_microservices/
 │   ├── authentication_authorization/jwt_example/
 │   ├── rate_limiter/
 │   ├── message_queues/
 │   ├── distributed_id_generator/snowflake_example/
-│   ├── kafka/basic_example/
+│   ├── kafka/
+│   │   ├── basic_example/
+│   │   └── spring_boot_kafka_dlq/         ← Spring Boot Kafka + Retry + DLT
 │   ├── notification_system/
 │   ├── microservices_patterns/
-│   └── real_time_conferencing/
+│   ├── event_sourcing/spring_boot_event_sourcing/ ← Spring Boot 3 Event Sourcing + JPA
+│   ├── real_time_conferencing/
+│   ├── consistent_hashing/consistent_hashing_example/
+│   ├── distributed_locking/distributed_lock_example/
+│   ├── observability/observability_example/
+│   └── social_engagement_service/engagement_example/
 │
 ├── .github/
 │   ├── workflows/ci.yml                   ← GitHub Actions CI (Build & Verify)
@@ -397,10 +474,13 @@ docker-compose up -d
 | 08 | Distributed Unique ID (Snowflake) | ✅ | ✅ | — |
 | 09 | Apache Kafka & Event Streaming | ✅ | ✅ | — |
 | 10 | Notification System Architecture | ✅ | ✅ | — |
-| 11 | Microservices Patterns (CQRS, Saga…) | ✅ | ✅ | — |
+| 11 | Microservices Patterns (CQRS, Event Sourcing, Saga…) | ✅ | ✅ | — |
 | 12 | Real-Time Video Conferencing (WebRTC) | ✅ | ✅ | — |
+| 13 | Consistent Hashing & Virtual Nodes | ✅ | ✅ | — |
+| 14 | Distributed Locking & Fencing Tokens | ✅ | ✅ | — |
+| 15 | Production Observability (Tracing, SLOs) | ✅ | ✅ | — |
 | — | **Case Study: Twitter / X Architecture** | ✅ | — | ✅ |
-| — | **Case Study: Social Engagement Engine** | ✅ | — | ✅ |
+| — | **Case Study: Social Engagement Engine** | ✅ | ✅ | ✅ |
 | — | **100 Production Interview Questions** | ✅ | — | ✅ |
 
 ---
