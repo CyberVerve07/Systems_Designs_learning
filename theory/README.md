@@ -6,7 +6,8 @@ This directory contains comprehensive theoretical notes, deep-dives, architectur
 
 ## 📑 Contents & Roadmaps
 
-### 🏢 Real-World Architecture Case Studies
+### 🏢 Real-World Architecture Case Studies & AI Systems
+- **[AI System Design Track (LLM, RAG, Vector DB, Agents, Harness, MCP, LLM Wiki)](./ai_system_design/README.md)**: Theory-only production deep dive covering LLM serving (KV cache, PagedAttention), Hybrid RAG + HNSW/IVF-PQ Vector DB internals, ReAct Agent loops, Harness Engineering, MCP, and LLM Wiki.
 - **[Twitter / X Distributed Architecture](./twitter_x_system_design/README.md)**: End-to-end multi-region design covering ingestion, hybrid fan-out, microservices mesh, Kafka event streaming, and polyglot persistence. Includes HD architecture diagrams in [`./twitter_x_system_design/assets/`](./twitter_x_system_design/assets/).
 - **[Social Engagement Engine (Likes, Comments & Dislikes Service)](./social_engagement_service/README.md)**: Hyper-scale architecture for Instagram, Twitter (X) & YouTube handling 1M+ writes/sec, distributed sharded counters, write-behind batching, 2-level comment threading, and anti-brigading/bot protection.
 
