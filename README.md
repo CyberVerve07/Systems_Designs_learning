@@ -131,6 +131,7 @@ flowchart TB
 
 | 🏆 Resource | Description | Link |
 |:---:|:---|:---:|
+| 🤖 **AI System Design Track** | Theory-only deep dive: LLM Inference (KV Cache, PagedAttention), RAG + Vector DB Internals (HNSW, IVF-PQ), Agent Loops, Harness Engineering, MCP & LLM Wiki. | [→ Open](theory/ai_system_design/README.md) |
 | 🐦 **Twitter / X Architecture** | End-to-end production design — Multi-region, Kafka fan-out, Hybrid timeline, Cassandra, Elasticsearch. Includes HD visual diagrams. | [→ Open](theory/twitter_x_system_design/README.md) |
 | ❤️ **Social Engagement Engine** | Like/Dislike/Comments at 1M+ writes/sec — Sharded counters, Write-behind batching, Cursor pagination, Anti-brigading. Instagram + YouTube + Twitter. | [→ Open](theory/social_engagement_service/README.md) |
 | 🛍️ **100 E-Commerce Design Questions** | Production failure scenarios (3+ YOE level) — Kafka crashes, inventory overselling, payment idempotency, distributed transactions. | [→ Open](theory/interview_prep/ecommerce_100_system_design_questions.md) |
@@ -378,6 +379,7 @@ Systems_Designs_learning/
 │   ├── consistent_hashing/                ← Hash Ring & Virtual Nodes
 │   ├── distributed_locking/               ← GC pauses, Fencing Tokens & Consensus
 │   ├── observability/                     ← OpenTelemetry, RED/USE, SLOs
+│   ├── ai_system_design/                  ← LLM, RAG, Vector DB, Agents, Harness, MCP, LLM Wiki ⭐
 │   ├── twitter_x_system_design/           ← Case Study: Twitter/X ⭐
 │   │   ├── assets/                        ← HD Architecture diagrams
 │   │   └── README.md
