@@ -1,0 +1,23 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: spring-boot-ticket-booking
+  datasource:
+    url: jdbc:h2:mem:ticketbooking;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 500ms
+
+booking:
+  hold-duration-seconds: 420 # 7-minute payment window
