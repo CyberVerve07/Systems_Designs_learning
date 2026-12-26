@@ -134,6 +134,7 @@ flowchart TB
 | 🤖 **AI System Design Track** | Theory-only deep dive: LLM Inference (KV Cache, PagedAttention), RAG + Vector DB Internals (HNSW, IVF-PQ), Agent Loops, Harness Engineering, MCP & LLM Wiki. | [→ Open](theory/ai_system_design/README.md) |
 | 🐦 **Twitter / X Architecture** | End-to-end production design — Multi-region, Kafka fan-out, Hybrid timeline, Cassandra, Elasticsearch. Includes HD visual diagrams. | [→ Open](theory/twitter_x_system_design/README.md) |
 | ❤️ **Social Engagement Engine** | Like/Dislike/Comments at 1M+ writes/sec — Sharded counters, Write-behind batching, Cursor pagination, Anti-brigading. Instagram + YouTube + Twitter. | [→ Open](theory/social_engagement_service/README.md) |
+| 🎟️ **Ticket Booking (RedBus / BookMyShow)** | Two-phase seat reservation (Redis `SET NX EX 420` + millisecond atomic conditional DB `UPDATE` + `409 Conflict` + sweeper). | [→ Open](theory/ticket_booking_system/README.md) |
 | 🛍️ **100 E-Commerce Design Questions** | Production failure scenarios (3+ YOE level) — Kafka crashes, inventory overselling, payment idempotency, distributed transactions. | [→ Open](theory/interview_prep/ecommerce_100_system_design_questions.md) |
 | 🎥 **Real-Time Conferencing** | WebRTC + SFU architecture at scale (Zoom/Google Meet style) — Mediasoup orchestration, TURN/STUN, MCU vs SFU tradeoffs. | [→ Open](theory/real_time_conferencing/real_time_conferencing_system_design.md) |
 
@@ -385,6 +386,8 @@ Systems_Designs_learning/
 │   │   └── README.md
 │   ├── social_engagement_service/         ← Case Study: Likes/Comments/Dislikes ⭐
 │   │   └── README.md
+│   ├── ticket_booking_system/             ← Case Study: RedBus / BookMyShow ⭐
+│   │   └── README.md
 │   └── interview_prep/                    ← 100-question production interview bank
 │       └── ecommerce_100_system_design_questions.md
 │
@@ -409,7 +412,8 @@ Systems_Designs_learning/
 │   ├── consistent_hashing/consistent_hashing_example/
 │   ├── distributed_locking/distributed_lock_example/
 │   ├── observability/observability_example/
-│   └── social_engagement_service/engagement_example/
+│   ├── social_engagement_service/engagement_example/
+│   └── ticket_booking_system/spring_boot_ticket_booking/
 │
 ├── .github/
 │   ├── workflows/ci.yml                   ← GitHub Actions CI (Build & Verify)
@@ -483,6 +487,7 @@ docker-compose up -d
 | 15 | Production Observability (Tracing, SLOs) | ✅ | ✅ | — |
 | — | **Case Study: Twitter / X Architecture** | ✅ | — | ✅ |
 | — | **Case Study: Social Engagement Engine** | ✅ | ✅ | ✅ |
+| — | **Case Study: Ticket Booking (RedBus/BookMyShow)** | ✅ | ✅ | ✅ |
 | — | **100 Production Interview Questions** | ✅ | — | ✅ |
 
 ---
