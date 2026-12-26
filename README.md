@@ -440,17 +440,17 @@ Docker       →  https://www.docker.com/   (for Redis, Kafka)
 
 ### Run Any Code Example
 
+**Plain Java Modules:**
 ```bash
-# 1. Clone the repository
-git clone https://github.com/CyberVerve07/Systems_Designs_learning.git
-cd Systems_Designs_learning
-
-# 2. Navigate to any topic
-cd code/rate_limiter/rate_limiter_example
-
-# 3. Build and run
+cd code/consistent_hashing/consistent_hashing_example
 mvn clean compile
-mvn exec:java -Dexec.mainClass="com.systemdesign.ratelimiter.RateLimiterDemo"
+mvn exec:java -Dexec.mainClass="com.systemdesign.hashing.ConsistentHashingDemo"
+```
+
+**Spring Boot 3 Modules (Redis, Kafka DLQ, Event Sourcing, Ticket Booking, CQRS, Outbox, Saga):**
+```bash
+cd code/ticket_booking_system/spring_boot_ticket_booking
+mvn spring-boot:run
 ```
 
 ### Start External Services
@@ -485,6 +485,7 @@ docker-compose up -d
 | 13 | Consistent Hashing & Virtual Nodes | ✅ | ✅ | — |
 | 14 | Distributed Locking & Fencing Tokens | ✅ | ✅ | — |
 | 15 | Production Observability (Tracing, SLOs) | ✅ | ✅ | — |
+| — | **AI System Design Track (LLM, RAG, Vector DB, Agents, MCP)** | ✅ | — | ✅ |
 | — | **Case Study: Twitter / X Architecture** | ✅ | — | ✅ |
 | — | **Case Study: Social Engagement Engine** | ✅ | ✅ | ✅ |
 | — | **Case Study: Ticket Booking (RedBus/BookMyShow)** | ✅ | ✅ | ✅ |
