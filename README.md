@@ -1,18 +1,39 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=Systems%20Design%20Learning&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Production%20Architecture%20%E2%80%A2%20AI-Era%20Distributed%20Systems%20%E2%80%A2%20Open%20Source&descAlignY=58&descSize=16&animation=fadeIn" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=210&section=header&text=Systems%20Design%20Learning&fontSize=44&fontColor=ffffff&fontAlignY=36&desc=Production%20Architecture%20%E2%80%A2%20Spring%20Boot%203%20%E2%80%A2%20AI-Era%20Distributed%20Systems&descAlignY=58&descSize=16&animation=fadeIn" />
 
-<br/>
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3200&pause=1000&color=A78BFA&center=true&vCenter=true&width=720&lines=From+First+Principles+to+Production-Grade+Distributed+Systems;15+Core+Modules+%E2%80%A2+Spring+Boot+3+%E2%80%A2+Kafka+%E2%80%A2+Redis+%E2%80%A2+JPA;AI+System+Design%3A+LLM+Serving%2C+RAG%2C+HNSW%2C+Agents%2C+Harness+%26+MCP;Built+in+Public+%E2%80%A2+Open+Source+%E2%80%A2+Contributions+Welcome" alt="Typing SVG" />
+</a>
+
+<br/><br/>
 
 [![GitHub Stars](https://img.shields.io/github/stars/CyberVerve07/Systems_Designs_learning?style=for-the-badge&logo=github&color=0f0c29&labelColor=302b63&label=⭐%20Stars)](https://github.com/CyberVerve07/Systems_Designs_learning/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/CyberVerve07/Systems_Designs_learning?style=for-the-badge&logo=git&color=0f0c29&labelColor=302b63&label=🍴%20Forks)](https://github.com/CyberVerve07/Systems_Designs_learning/forks)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/CyberVerve07/Systems_Designs_learning/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI%20Build&color=0f0c29&labelColor=1a6b3c)](https://github.com/CyberVerve07/Systems_Designs_learning/actions)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=for-the-badge&logo=github&color=0f0c29&labelColor=1a6b3c)](https://github.com/CyberVerve07/Systems_Designs_learning/pulls)
-[![Java](https://img.shields.io/badge/Java-17+-orange?style=for-the-badge&logo=openjdk&color=0f0c29&labelColor=b07219)](https://openjdk.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative&color=0f0c29&labelColor=f7c948&logoColor=000)](LICENSE)
 
 <br/>
 
-[![CI Status](https://img.shields.io/github/actions/workflow/status/CyberVerve07/Systems_Designs_learning/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI%20Build&color=0f0c29&labelColor=24243e)](https://github.com/CyberVerve07/Systems_Designs_learning/actions)
+[🗺️ Architecture Map](#-production-architecture-map) •
+[🌟 Case Studies & AI Track](#-special-highlights--case-studies) •
+[📚 15-Day Curriculum](#-learning-curriculum-day-01--15) •
+[🚀 Spring Boot Modules](#-spring-boot-3-quick-run-matrix) •
+[🤝 Contributing](#-contributing)
+
+</div>
+
+---
+
+## 📊 Repository at a Glance
+
+<div align="center">
+
+| 📚 Core Modules | 🏢 Case Studies | ☕ Runnable Code | 🎯 Interview Prep | 🤖 AI Systems |
+|:---:|:---:|:---:|:---:|:---:|
+| **15 Days** | **4 Deep-Dives** | **19+ Maven Modules** | **100+ Scenarios** | **4 AI Guides** |
+| Theory + Diagrams | Twitter, Booking, Social, WebRTC | Java 17 & Spring Boot 3 | 3+ YOE Production Bugs | LLM, RAG, Vector DB, MCP |
 
 </div>
 
@@ -34,69 +55,63 @@
 
 </div>
 
-We are living through the most consequential shift in computing history. AI is no longer a research
-curiosity — it is the backbone of products used by billions daily. But here is what gets overlooked:
+AI is no longer a research curiosity — it is the backbone of products used by billions daily. Yet **the intelligence of an AI system is only as reliable as the distributed infrastructure that serves it**:
 
-> **The intelligence of an AI system is only as reliable as the distributed infrastructure
-> that serves it.**
+- **How do you serve 100M+ requests/day** to an LLM inference endpoint without GPU memory exhaustion? *(PagedAttention, Continuous Batching, Semantic Caching)*
+- **How does a vector database** retrieve semantically similar embeddings in `< 10ms` across billions of vectors? *(HNSW proximity graphs, IVF-PQ quantization)*
+- **How do you keep AI Agents safe and deterministic** in production? *(ReAct Loops, Sandboxed Harnesses, Evals & MCP)*
+- **How do you prevent double-booking or hot-row DB crashes** on viral traffic? *(Two-Phase Seat Reservation, Sharded Counters, Fencing Tokens)*
 
-ChatGPT, Gemini, Claude, Midjourney — every one of these systems is, at its core, a **System Design problem**:
-
-- **How do you serve 100 million requests per day** to an LLM inference endpoint without it collapsing?
-- **How does a vector database** retrieve semantically similar embeddings in under 10ms across billions of records?
-- **How do you stream AI-generated tokens** to a user's screen in real-time without buffering?
-- **How do RAG pipelines** orchestrate document retrieval, model inference, and result caching at scale?
-
-**System Design is the engineering layer that makes AI real.** An AI engineer who cannot design
-scalable systems will build impressive demos — an AI engineer who *can* will build products that last.
-
-This repository exists to build that foundation — from first principles to production-grade architecture,
-documented publicly for every engineer on this journey.
+This open-source repository bridges **classic distributed systems**, **Spring Boot 3 microservices**, and **AI-era infrastructure** — built in public for learners, interview candidates, and backend/AI engineers.
 
 ---
 
-## 🎯 What This Repository Is
+## 🛠️ Tech Stack Covered
+
+<div align="center">
+
+![Java](https://img.shields.io/badge/Java_17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot_3.2-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white)
+![H2](https://img.shields.io/badge/H2_Database-003545?style=flat-square&logo=databricks&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
+![WebRTC](https://img.shields.io/badge/WebRTC_SFU-333333?style=flat-square&logo=webrtc&logoColor=white)
+
+</div>
+
+---
+
+## 🎯 Who Is This For?
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 📖 For Learners
-A **structured, day-by-day curriculum** covering distributed systems from the ground up.
-Every topic includes:
-- 📄 **In-depth theory notes** with ASCII architecture diagrams
-- ☕ **Working Java implementations** with Maven
-- 🔬 **Real-world analogies** connecting theory to production systems like Netflix, Uber, and Instagram
+### 📖 Learners & Backend Engineers
+A **structured 15-day curriculum** taking you from Load Balancers to Distributed Consensus & Observability — every concept backed by architecture diagrams and runnable Maven projects.
 
 </td>
 <td width="50%" valign="top">
 
-### 🧑‍💻 For Interview Candidates
-A **production-grade interview preparation resource** featuring:
-- 💥 Real failure scenarios (Kafka consumer crashes, DB deadlocks, cache stampedes)
-- 🧮 Back-of-envelope calculations for every major system
-- 🏗️ End-to-end architecture case studies (Twitter/X, Instagram Engagement Engine)
+### 🧑‍💻 Senior Interview Candidates (3+ YOE)
+Real production failure playbooks: **HikariCP exhaustion**, **GC pause split-brain locks**, **Kafka poison pills**, **Thundering Herd**, and **100 E-Commerce triage scenarios**.
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 🤝 For Contributors
-A **100% open-source community project** where you can:
-- Add new case studies and architecture deep-dives
-- Submit interview scenarios and trade-off analyses
-- Contribute Java simulation modules
+### 🤖 AI & Platform Engineers
+Deep theory on **LLM Inference (KV Cache, PagedAttention)**, **Hybrid RAG + HNSW/IVF-PQ Vector DBs**, **Agent Loops & Harness Engineering**, **MCP**, and **LLM Wikis**.
 
 </td>
 <td width="50%" valign="top">
 
-### 🤖 For AI Engineers
-Foundational distributed systems knowledge that directly applies to:
-- LLM inference serving architecture
-- Vector database and embedding pipeline design
-- Real-time streaming and event-driven AI pipelines
-- Multi-tenant AI platform scalability
+### 🤝 Open-Source Contributors
+Modular, CI-verified (`ci.yml`) Maven architecture where anyone can contribute new case studies, Java/Spring Boot simulations, or interview scenarios.
 
 </td>
 </tr>
@@ -104,7 +119,7 @@ Foundational distributed systems knowledge that directly applies to:
 
 ---
 
-## 🗺️ Production Architecture Map (How Everything Connects)
+## 🗺️ Production Architecture Map
 
 ```mermaid
 flowchart TB
@@ -113,11 +128,12 @@ flowchart TB
     Guard --> Core["Microservices: CQRS / Event Sourcing / Saga / Outbox (Day 11)"]
     Core --> Lock["Distributed Lock & Fencing Tokens (Day 14)"]
     Core --> ID["Snowflake ID Generator (Day 08)"]
-    Core --> Stream["Message Queues (Day 07) & Apache Kafka (Day 09)"]
+    Core --> Stream["Message Queues (Day 07) & Apache Kafka + DLQ (Day 09)"]
     Stream --> Notify["Notification Pipeline (Day 10)"]
     Core --> Cache["Redis Cache & 16,384-Slot Cluster (Day 02)"]
     Cache --> Hash["Consistent Hashing & vNodes (Day 13)"]
     Core --> DB["Database Sharding & LLD Patterns (Day 03)"]
+    Core --> AI["AI Layer: LLM Gateway, RAG, Vector DB & MCP (AI Track)"]
     Edge -.-> Obs["Observability: OpenTelemetry Tracing, RED Metrics & SLOs (Day 15)"]
     Core -.-> Obs
     Stream -.-> Obs
@@ -125,24 +141,20 @@ flowchart TB
 
 ---
 
-## 🌟 Special Highlights
+## 🌟 Special Highlights & Case Studies
 
-<div align="center">
-
-| 🏆 Resource | Description | Link |
-|:---:|:---|:---:|
-| 🤖 **AI System Design Track** | Theory-only deep dive: LLM Inference (KV Cache, PagedAttention), RAG + Vector DB Internals (HNSW, IVF-PQ), Agent Loops, Harness Engineering, MCP & LLM Wiki. | [→ Open](theory/ai_system_design/README.md) |
-| 🐦 **Twitter / X Architecture** | End-to-end production design — Multi-region, Kafka fan-out, Hybrid timeline, Cassandra, Elasticsearch. Includes HD visual diagrams. | [→ Open](theory/twitter_x_system_design/README.md) |
-| ❤️ **Social Engagement Engine** | Like/Dislike/Comments at 1M+ writes/sec — Sharded counters, Write-behind batching, Cursor pagination, Anti-brigading. Instagram + YouTube + Twitter. | [→ Open](theory/social_engagement_service/README.md) |
-| 🎟️ **Ticket Booking (RedBus / BookMyShow)** | Two-phase seat reservation (Redis `SET NX EX 420` + millisecond atomic conditional DB `UPDATE` + `409 Conflict` + sweeper). | [→ Open](theory/ticket_booking_system/README.md) |
-| 🛍️ **100 E-Commerce Design Questions** | Production failure scenarios (3+ YOE level) — Kafka crashes, inventory overselling, payment idempotency, distributed transactions. | [→ Open](theory/interview_prep/ecommerce_100_system_design_questions.md) |
-| 🎥 **Real-Time Conferencing** | WebRTC + SFU architecture at scale (Zoom/Google Meet style) — Mediasoup orchestration, TURN/STUN, MCU vs SFU tradeoffs. | [→ Open](theory/real_time_conferencing/real_time_conferencing_system_design.md) |
-
-</div>
+| 🏆 Resource | What You Will Learn | Link |
+|:---|:---|:---:|
+| 🤖 **AI System Design Track** | **Theory-only deep dive:** LLM Inference (KV Cache, PagedAttention), Hybrid RAG + HNSW/IVF-PQ Vector DBs, ReAct Agent Loops, Harness Engineering, MCP & LLM Wiki. | [→ Open](theory/ai_system_design/README.md) |
+| 🎟️ **Ticket Booking (RedBus / BookMyShow)** | **Two-Phase Seat Reservation:** Why `SELECT ... FOR UPDATE` kills HikariCP, Redis `SET NX EX 420` fast-path + millisecond atomic conditional DB `UPDATE` + `409 Conflict` + Sweeper. | [→ Open](theory/ticket_booking_system/README.md) |
+| ❤️ **Social Engagement Engine** | **Likes, Comments & Dislikes at 1M+ writes/sec:** 32-shard counters, Kafka + Flink write-behind batching, cursor pagination, YouTube anti-brigading. | [→ Open](theory/social_engagement_service/README.md) |
+| 🐦 **Twitter / X Architecture** | **End-to-end multi-region design:** Hybrid fan-out, microservices mesh, Kafka streaming, Cassandra, Elasticsearch + HD diagrams. | [→ Open](theory/twitter_x_system_design/README.md) |
+| 🎥 **Real-Time Conferencing (Zoom/Meet)** | **WebRTC + SFU Architecture:** ICE/STUN/TURN, MCU vs SFU trade-offs, Mediasoup signaling orchestration. | [→ Open](theory/real_time_conferencing/real_time_conferencing_system_design.md) |
+| 🛍️ **100 E-Commerce Interview Questions** | **3+ YOE Production Triage:** Kafka consumer crashes, inventory overselling, payment idempotency, latency spikes. | [→ Open](theory/interview_prep/ecommerce_100_system_design_questions.md) |
 
 ---
 
-## 📚 Learning Curriculum
+## 📚 Learning Curriculum (Day 01 – 15)
 
 <details>
 <summary><b>📦 Day 01 — Servers & Load Balancers</b></summary>
@@ -151,7 +163,7 @@ flowchart TB
 
 | Concept | Detail |
 |---|---|
-| Traffic distribution algorithms | Round Robin, Least Connections, IP Hash, Weighted |
+| Traffic Distribution | Round Robin, Least Connections, IP Hash, Weighted |
 | Health Checks & Failover | Active vs Passive health probing, circuit-open behavior |
 | Layer 4 vs Layer 7 LB | TCP passthrough vs HTTP-aware routing |
 | Horizontal Scaling | Stateless service design, sticky sessions pitfall |
@@ -175,7 +187,7 @@ flowchart TB
 <details>
 <summary><b>🏛️ Day 03 — Database Design, LLD Schema Patterns & Sharding</b></summary>
 
-**Theory:** [`theory/database_design/database_design.md`](theory/database_design/database_design.md) · **LLD Deep-Dive:** [`theory/database_design/db_lld_schema_patterns.md`](theory/database_design/db_lld_schema_patterns.md) · **Code:** [`code/database_design/sharding_example/`](code/database_design/sharding_example/)
+**Theory:** [`database_design.md`](theory/database_design/database_design.md) · **LLD Deep-Dive:** [`db_lld_schema_patterns.md`](theory/database_design/db_lld_schema_patterns.md) · **Code:** [`code/database_design/sharding_example/`](code/database_design/sharding_example/)
 
 | Concept | Detail |
 |---|---|
@@ -252,7 +264,7 @@ flowchart TB
 | Why Not Auto-Increment | Sharding incompatibility, ordering failure |
 | Twitter Snowflake | 64-bit = 41ms + 10 node + 12 sequence |
 | Clock Drift Protection | NTP skew detection, monotonic clock fallback |
-| Alternatives | UUID v4, ULID, MongoDB ObjectId |
+| Alternatives | UUID v4, UUIDv7, ULID, MongoDB ObjectId |
 
 </details>
 
@@ -291,12 +303,12 @@ flowchart TB
 
 | Pattern | Purpose |
 |---|---|
-| **CQRS** | Separate read/write models — optimized query projections |
-| **Event Sourcing** | Append-only Event Store, Optimistic Concurrency, Snapshots & Time-Travel (Spring Boot 3 + JPA) |
-| **Saga** | Distributed transactions without 2PC — Choreography vs Orchestration |
-| **Outbox** | Atomically publish events alongside DB writes (CDC via Debezium) |
+| **CQRS** | Separate read/write models — Spring Boot 3 + JPA projections |
+| **Event Sourcing** | Append-only Event Store, Optimistic Concurrency, Snapshots & Time-Travel |
+| **Saga** | Distributed transactions with reverse-order compensating rollbacks |
+| **Outbox** | Atomically persist domain + outbox rows with `@Scheduled` relay |
 | **Circuit Breaker** | Fail-fast against degraded downstream services |
-| **Event-Driven Architecture** | Decoupled domain events, eventual consistency |
+| **Event-Driven Architecture** | `@Async @EventListener` decoupled fan-out consumers |
 
 </details>
 
@@ -355,19 +367,47 @@ flowchart TB
 
 ---
 
+## 🚀 Spring Boot 3 Quick-Run Matrix
+
+Prerequisites: **Java 17+**, **Maven 3.8+**, and **Docker** (only for Redis/Kafka modules; H2 modules run zero-setup).
+
+| Service Module | Port | Key Patterns Demonstrated | Run Command |
+|:---|:---:|:---|:---|
+| **Redis Patterns** | `8080` | Cache-Aside, Thundering Herd Mutex, TTL Jitter, ZSET | `cd code/caching/spring_boot_redis_example && mvn spring-boot:run` |
+| **Event Sourcing** | `8081` | Event Store, OCC, Snapshots, Time-Travel, CQRS | `cd code/event_sourcing/spring_boot_event_sourcing && mvn spring-boot:run` |
+| **Kafka + DLQ** | `8082` | Partition Ordering, Manual Ack, `@RetryableTopic`, DLT | `cd code/kafka/spring_boot_kafka_dlq && mvn spring-boot:run` |
+| **Ticket Booking** | `8083` | Two-Phase Hold, Redis `NX EX 420`, Atomic `UPDATE`, Sweeper | `cd code/ticket_booking_system/spring_boot_ticket_booking && mvn spring-boot:run` |
+| **CQRS / Outbox / Saga / EDA** | `8080` | Separate Read/Write, Outbox Relay, Saga Rollback, `@Async` | `cd code/microservices_patterns/<module> && mvn spring-boot:run` |
+
+### Plain Java Simulations & External Services
+
+```bash
+# Run any plain Java simulation (e.g., Consistent Hashing)
+cd code/consistent_hashing/consistent_hashing_example
+mvn clean compile && mvn exec:java -Dexec.mainClass="com.systemdesign.hashing.ConsistentHashingDemo"
+
+# Start Redis locally
+docker run -d -p 6379:6379 --name redis redis:latest
+
+# Start Kafka + Zookeeper locally
+cd code/kafka/basic_example && docker-compose up -d
+```
+
+---
+
 ## 🗂️ Repository Structure
 
 ```
 Systems_Designs_learning/
 │
-├── 📂 theory/                              ← Architecture notes & case studies
+├── 📂 theory/                                       ← Architecture notes, diagrams & case studies
 │   ├── load_balancer/
 │   ├── caching/
 │   │   ├── caching_strategies.md
-│   │   └── redis_system_design_deep_dive.md ← Redis internals, 16,384 slots, stampede
+│   │   └── redis_system_design_deep_dive.md          ← Redis internals, 16,384 slots, stampede
 │   ├── database_design/
 │   │   ├── database_design.md
-│   │   └── db_lld_schema_patterns.md      ← LLD relationships, counters & partitions
+│   │   └── db_lld_schema_patterns.md               ← LLD relationships, counters & partitions
 │   ├── api_gateway_microservices/
 │   ├── authentication_authorization/
 │   ├── rate_limiter/
@@ -375,27 +415,22 @@ Systems_Designs_learning/
 │   ├── distributed_id_generator/
 │   ├── kafka/
 │   ├── notification_system/
-│   ├── microservices_patterns/            ← CQRS, Event Sourcing, Saga, Outbox, EDA, CB
-│   ├── real_time_conferencing/            ← WebRTC + SFU system design
-│   ├── consistent_hashing/                ← Hash Ring & Virtual Nodes
-│   ├── distributed_locking/               ← GC pauses, Fencing Tokens & Consensus
-│   ├── observability/                     ← OpenTelemetry, RED/USE, SLOs
-│   ├── ai_system_design/                  ← LLM, RAG, Vector DB, Agents, Harness, MCP, LLM Wiki ⭐
-│   ├── twitter_x_system_design/           ← Case Study: Twitter/X ⭐
-│   │   ├── assets/                        ← HD Architecture diagrams
-│   │   └── README.md
-│   ├── social_engagement_service/         ← Case Study: Likes/Comments/Dislikes ⭐
-│   │   └── README.md
-│   ├── ticket_booking_system/             ← Case Study: RedBus / BookMyShow ⭐
-│   │   └── README.md
-│   └── interview_prep/                    ← 100-question production interview bank
-│       └── ecommerce_100_system_design_questions.md
+│   ├── microservices_patterns/                     ← CQRS, Event Sourcing, Saga, Outbox, EDA, CB
+│   ├── real_time_conferencing/                     ← WebRTC + SFU system design
+│   ├── consistent_hashing/                         ← Hash Ring & Virtual Nodes
+│   ├── distributed_locking/                        ← GC pauses, Fencing Tokens & Consensus
+│   ├── observability/                              ← OpenTelemetry, RED/USE, SLOs
+│   ├── ai_system_design/                           ← LLM, RAG, Vector DB, Agents, Harness, MCP, LLM Wiki ⭐
+│   ├── twitter_x_system_design/                    ← Case Study: Twitter/X ⭐
+│   ├── social_engagement_service/                  ← Case Study: Likes/Comments/Dislikes ⭐
+│   ├── ticket_booking_system/                      ← Case Study: RedBus / BookMyShow ⭐
+│   └── interview_prep/                             ← 100-question production interview bank
 │
-├── 📂 code/                               ← Working Java & Spring Boot modules (Maven)
+├── 📂 code/                                        ← Working Java 17 & Spring Boot 3 modules (Maven)
 │   ├── load_balancer/
 │   ├── caching/
 │   │   ├── redis_cache_example/
-│   │   └── spring_boot_redis_example/     ← Spring Boot 3 Redis patterns
+│   │   └── spring_boot_redis_example/              ← Spring Boot 3 Redis patterns
 │   ├── database_design/sharding_example/
 │   ├── api_gateway_microservices/
 │   ├── authentication_authorization/jwt_example/
@@ -404,10 +439,10 @@ Systems_Designs_learning/
 │   ├── distributed_id_generator/snowflake_example/
 │   ├── kafka/
 │   │   ├── basic_example/
-│   │   └── spring_boot_kafka_dlq/         ← Spring Boot Kafka + Retry + DLT
+│   │   └── spring_boot_kafka_dlq/                  ← Spring Boot Kafka + Retry + DLT
 │   ├── notification_system/
-│   ├── microservices_patterns/
-│   ├── event_sourcing/spring_boot_event_sourcing/ ← Spring Boot 3 Event Sourcing + JPA
+│   ├── microservices_patterns/                     ← Spring Boot 3 CQRS, Outbox, Saga, EDA + CB
+│   ├── event_sourcing/spring_boot_event_sourcing/  ← Spring Boot 3 Event Sourcing + JPA
 │   ├── real_time_conferencing/
 │   ├── consistent_hashing/consistent_hashing_example/
 │   ├── distributed_locking/distributed_lock_example/
@@ -416,52 +451,13 @@ Systems_Designs_learning/
 │   └── ticket_booking_system/spring_boot_ticket_booking/
 │
 ├── .github/
-│   ├── workflows/ci.yml                   ← GitHub Actions CI (Build & Verify)
+│   ├── workflows/ci.yml                            ← GitHub Actions CI (Build & Verify all Maven modules)
 │   ├── ISSUE_TEMPLATE/
 │   └── PULL_REQUEST_TEMPLATE.md
 │
 ├── CONTRIBUTING.md
 ├── LICENSE
-└── README.md                              ← You are here
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-```bash
-# Required
-Java 17+     →  https://adoptium.net/
-Maven 3.8+   →  https://maven.apache.org/
-Docker       →  https://www.docker.com/   (for Redis, Kafka)
-```
-
-### Run Any Code Example
-
-**Plain Java Modules:**
-```bash
-cd code/consistent_hashing/consistent_hashing_example
-mvn clean compile
-mvn exec:java -Dexec.mainClass="com.systemdesign.hashing.ConsistentHashingDemo"
-```
-
-**Spring Boot 3 Modules (Redis, Kafka DLQ, Event Sourcing, Ticket Booking, CQRS, Outbox, Saga):**
-```bash
-cd code/ticket_booking_system/spring_boot_ticket_booking
-mvn spring-boot:run
-```
-
-### Start External Services
-
-```bash
-# Redis (for Caching & Rate Limiting)
-docker run -d -p 6379:6379 --name redis redis:latest
-
-# Kafka + Zookeeper (for Event Streaming examples)
-cd code/kafka/basic_example
-docker-compose up -d
+└── README.md                                       ← You are here
 ```
 
 ---
@@ -471,14 +467,14 @@ docker-compose up -d
 | # | Topic | Theory | Code | Case Study |
 |:---:|:---|:---:|:---:|:---:|
 | 01 | Servers & Load Balancers | ✅ | ✅ | — |
-| 02 | Caching Strategies & Redis | ✅ | ✅ | — |
-| 03 | Database Design & Sharding | ✅ | ✅ | — |
+| 02 | Caching Strategies & Redis Internals | ✅ | ✅ | — |
+| 03 | Database Design, LLD Patterns & Sharding | ✅ | ✅ | — |
 | 04 | API Gateway & Microservices | ✅ | ✅ | — |
 | 05 | Authentication & Authorization (JWT) | ✅ | ✅ | — |
 | 06 | Rate Limiting & Throttling | ✅ | ✅ | — |
 | 07 | Message Queues & Event-Driven Arch | ✅ | ✅ | — |
 | 08 | Distributed Unique ID (Snowflake) | ✅ | ✅ | — |
-| 09 | Apache Kafka & Event Streaming | ✅ | ✅ | — |
+| 09 | Apache Kafka, Retry & Dead Letter Topics | ✅ | ✅ | — |
 | 10 | Notification System Architecture | ✅ | ✅ | — |
 | 11 | Microservices Patterns (CQRS, Event Sourcing, Saga…) | ✅ | ✅ | — |
 | 12 | Real-Time Video Conferencing (WebRTC) | ✅ | ✅ | — |
@@ -500,16 +496,15 @@ Contributions are warmly welcomed from engineers at every level.
 ```
 📌 Ways to Contribute
 ├── 📄 Add a system design case study (e.g., Uber Surge Pricing, Netflix Recommendation)
-├── ☕ Contribute a Java simulation module (e.g., Consistent Hashing ring, Vector Clocks)
+├── ☕ Contribute a Spring Boot 3 or Java simulation module
 ├── ❓ Add production interview scenarios to the question bank
 ├── 🔧 Fix issues, improve explanations, update dependencies
 └── 🎨 Add architecture diagrams (Mermaid.js preferred)
 ```
 
-**To get started:**
 1. Read the **[Contribution Guidelines](CONTRIBUTING.md)**
 2. Check open **[Issues](https://github.com/CyberVerve07/Systems_Designs_learning/issues)**
-3. Fork → Branch → Commit → Pull Request
+3. Fork → Branch → Commit → Pull Request (GitHub Actions CI automatically verifies all Maven builds!)
 
 ---
 
@@ -518,7 +513,7 @@ Contributions are warmly welcomed from engineers at every level.
 | Resource | Why It Matters |
 |:---|:---|
 | [System Design Primer](https://github.com/donnemartin/system-design-primer) | The canonical open-source reference — covers every major concept |
-| **Designing Data-Intensive Applications** — Martin Kleppmann | The definitive textbook on distributed systems (read this cover to cover) |
+| **Designing Data-Intensive Applications** — Martin Kleppmann | The definitive textbook on distributed systems |
 | [Netflix Tech Blog](https://netflixtechblog.com/) | Real production decisions at billion-user scale |
 | [Uber Engineering Blog](https://www.uber.com/en-US/blog/engineering/) | Microservices, geospatial indexing, real-time systems |
 | [AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/) | Cloud-native patterns and reference architectures |
