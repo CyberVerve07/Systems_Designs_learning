@@ -10,6 +10,7 @@ This directory contains comprehensive theoretical notes, deep-dives, architectur
 - **[AI System Design Track (LLM, RAG, Vector DB, Agents, Harness, MCP, LLM Wiki)](./ai_system_design/README.md)**: Theory-only production deep dive covering LLM serving (KV cache, PagedAttention), Hybrid RAG + HNSW/IVF-PQ Vector DB internals, ReAct Agent loops, Harness Engineering, MCP, and LLM Wiki.
 - **[Twitter / X Distributed Architecture](./twitter_x_system_design/README.md)**: End-to-end multi-region design covering ingestion, hybrid fan-out, microservices mesh, Kafka event streaming, and polyglot persistence. Includes HD architecture diagrams in [`./twitter_x_system_design/assets/`](./twitter_x_system_design/assets/).
 - **[Social Engagement Engine (Likes, Comments & Dislikes Service)](./social_engagement_service/README.md)**: Hyper-scale architecture for Instagram, Twitter (X) & YouTube handling 1M+ writes/sec, distributed sharded counters, write-behind batching, 2-level comment threading, and anti-brigading/bot protection.
+- **[Ticket Booking System (RedBus / BookMyShow Two-Phase Seat Reservation)](./ticket_booking_system/README.md)**: Avoiding HikariCP exhaustion via Redis `SET NX EX 420` fast-path lock + millisecond atomic conditional DB `UPDATE` + late-webhook refund handling.
 
 ### 🎯 Interview Preparation Masterclass
 - **[100 Production E-Commerce System Design Interview Questions (3+ YOE)](./interview_prep/ecommerce_100_system_design_questions.md)**:
