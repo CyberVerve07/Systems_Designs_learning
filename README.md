@@ -145,6 +145,7 @@ flowchart TB
 
 | 🏆 Resource | What You Will Learn | Link |
 |:---|:---|:---:|
+| 🏗️ **In-Depth System Design Track (NEW)** | **Zero fluff, zero code:** Capacity math, AWS-native architecture, failure playbooks, trade-off matrices & AI system design. Starts with **01 — Payment Service** (+ HD diagrams). | [→ Open](in_depth_system_design/README.md) |
 | 🤖 **AI System Design Track** | **Theory-only deep dive:** LLM Inference (KV Cache, PagedAttention), Hybrid RAG + HNSW/IVF-PQ Vector DBs, ReAct Agent Loops, Harness Engineering, MCP & LLM Wiki. | [→ Open](theory/ai_system_design/README.md) |
 | 🎟️ **Ticket Booking (RedBus / BookMyShow)** | **Two-Phase Seat Reservation:** Why `SELECT ... FOR UPDATE` kills HikariCP, Redis `SET NX EX 420` fast-path + millisecond atomic conditional DB `UPDATE` + `409 Conflict` + Sweeper. | [→ Open](theory/ticket_booking_system/README.md) |
 | ❤️ **Social Engagement Engine** | **Likes, Comments & Dislikes at 1M+ writes/sec:** 32-shard counters, Kafka + Flink write-behind batching, cursor pagination, YouTube anti-brigading. | [→ Open](theory/social_engagement_service/README.md) |
