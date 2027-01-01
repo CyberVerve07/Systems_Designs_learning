@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net" modified="2027-01-01T16:30:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="payment-lifecycle" name="Payment State Machine &amp; Failure Recovery">
+    <mxGraphModel dx="1500" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="950" background="#0f172a" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="t1" value="Payment Service — Strict State Machine &amp; Failure Recovery Playbook" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#f8fafc;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="1100" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- LEFT PANEL: STATE MACHINE -->
+        <mxCell id="panel_sm" value="A. MONOTONIC PAYMENT STATE MACHINE (Conditional DB UPDATE Guards)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontColor=#38bdf8;fontStyle=1;fontSize=12;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="760" height="780" as="geometry" />
+        </mxCell>
+
+        <mxCell id="st_created" value="CREATED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#38bdf8;fontColor=#f8fafc;fontStyle=1;fontSize=12;" vertex="1" parent="panel_sm">
+          <mxGeometry x="280" y="55" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="st_risk" value="RISK_BLOCKED&#xa;(AI Score &gt; 0.75)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#450a0a;strokeColor=#ef4444;fontColor=#fecaca;fontStyle=1;fontSize=11;" vertex="1" parent="panel_sm">
+          <mxGeometry x="520" y="135" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="st_pending" value="PENDING_PSP&#xa;(TX1 Committed, NO DB Lock)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#172554;strokeColor=#60a5fa;fontColor=#eff6ff;fontStyle=1;fontSize=11;" vertex="1" parent="panel_sm">
+          <mxGeometry x="260" y="160" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="st_unknown" value="UNKNOWN_TIMEOUT&#xa;(504 / Network Drop)&#xa;NEVER Blindly Retry!" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#451a03;strokeColor=#f59e0b;fontColor=#fef3c7;fontStyle=1;fontSize=11;" vertex="1" parent="panel_sm">
+          <mxGeometry x="30" y="280" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="st_auth" value="AUTHORIZED&#xa;(Two-Step Hold)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#052e16;strokeColor=#4ade80;fontColor=#f0fdf4;fontStyle=1;fontSize=11;" vertex="1" parent="panel_sm">
+          <mxGeometry x="280" y="285" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="st_failed" value="FAILED&#xa;(Terminal Decline)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#450a0a;strokeColor=#ef4444;fontColor=#fecaca;fontStyle=1;fontSize=11;" vertex="1" parent="panel_sm">
+          <mxGeometry x="520" y="285" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="st_recon" value="Async PSP Status Inquiry&#xa;+ Webhook + Hourly Recon" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#134e4a;strokeColor=#2dd4bf;fontColor=#ccfbf1;fontSize=11;" vertex="1" parent="panel_sm">
+          <mxGeometry x="30" y="405" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="st_captured" value="CAPTURED&#xa;(Balanced Double-Entry Ledger&#xa;Committed in TX2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#052e16;strokeColor=#22c55e;fontColor=#f0fdf4;fontStyle=1;fontSize=11;" vertex="1" parent="panel_sm">
+          <mxGeometry x="255" y="405" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="st_voided" value="VOIDED / EXPIRED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#94a3b8;fontColor=#e2e8f0;fontSize=11;" vertex="1" parent="panel_sm">
+          <mxGeometry x="520" y="415" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="st_settled" value="SETTLED&#xa;(Payout to Merchant&#xa;After Rolling Reserve)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#064e3b;strokeColor=#34d399;fontColor=#ecfdf5;fontStyle=1;fontSize=11;" vertex="1" parent="panel_sm">
+          <mxGeometry x="60" y="545" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="st_refund" value="PARTIALLY_REFUNDED /&#xa;REFUNDED&#xa;(SELECT FOR UPDATE Guard)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3b0764;strokeColor=#c084fc;fontColor=#f5f3ff;fontStyle=1;fontSize=11;" vertex="1" parent="panel_sm">
+          <mxGeometry x="280" y="545" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="st_dispute" value="DISPUTED / CHARGEBACK&#xa;(Compensating Reversal&#xa;Ledger Entry)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4c0519;strokeColor=#fb7185;fontColor=#ffe4e6;fontStyle=1;fontSize=11;" vertex="1" parent="panel_sm">
+          <mxGeometry x="520" y="545" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sm_rule" value="SQL Guard Example:  UPDATE payments SET status='CAPTURED', version=version+1  WHERE payment_id=$1 AND status IN ('PENDING_PSP','AUTHORIZED');&#xa;0 rows affected? → Safe duplicate webhook (ack 200 OK) OR illegal backward transition (ignore + alert metric)!" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#38bdf8;fontColor=#bae6fd;fontSize=10;" vertex="1" parent="panel_sm">
+          <mxGeometry x="30" y="665" width="700" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- State Machine Edges -->
+        <mxCell id="se1" style="strokeColor=#38bdf8;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="panel_sm" source="st_created" target="st_pending"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="se2" style="strokeColor=#ef4444;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="panel_sm" source="st_created" target="st_risk"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="se3" style="strokeColor=#f59e0b;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="panel_sm" source="st_pending" target="st_unknown"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="se4" style="strokeColor=#22c55e;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="panel_sm" source="st_pending" target="st_auth"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="se5" style="strokeColor=#ef4444;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="panel_sm" source="st_pending" target="st_failed"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="se6" style="strokeColor=#2dd4bf;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="panel_sm" source="st_unknown" target="st_recon"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="se7" style="strokeColor=#22c55e;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="panel_sm" source="st_recon" target="st_captured"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="se8" style="strokeColor=#22c55e;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="panel_sm" source="st_auth" target="st_captured"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="se9" style="strokeColor=#94a3b8;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="panel_sm" source="st_auth" target="st_voided"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="se10" style="strokeColor=#34d399;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="panel_sm" source="st_captured" target="st_settled"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="se11" style="strokeColor=#c084fc;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="panel_sm" source="st_captured" target="st_refund"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="se12" style="strokeColor=#fb7185;strokeWidth=2;dashed=1;endArrow=block;endFill=1;" edge="1" parent="panel_sm" source="st_captured" target="st_dispute"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- RIGHT PANEL: FAILURE RECOVERY -->
+        <mxCell id="panel_fr" value="B. CRITICAL FAILURE MODES &amp; RECOVERY CONTROLS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#f59e0b;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontColor=#f59e0b;fontStyle=1;fontSize=12;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="80" width="780" height="780" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fr1" value="1. Double-Click / Client Network Retry&#xa;→ Layer-1 Idempotency-Key + SHA-256 payload hash in Redis/DynamoDB&#xa;→ Mismatched amount on same key = 422 Unprocessable Entity&#xa;→ Matching COMPLETED key = return exact cached response (Zero double debit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#22c55e;fontColor=#e2e8f0;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="panel_fr">
+          <mxGeometry x="25" y="55" width="730" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fr2" value="2. PSP 504 Timeout (Ambiguous Failure!)&#xa;→ Never assume timeout = failed, and never fail over mid-flight to PSP #2!&#xa;→ Keep state UNKNOWN_TIMEOUT → async Status Inquiry w/ exp. backoff&#xa;→ Any retry to same PSP reuses immutable psp_idempotency_key (attempt_id)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#f59e0b;fontColor=#e2e8f0;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="panel_fr">
+          <mxGeometry x="25" y="165" width="730" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fr3" value="3. DB Commit vs Kafka Publish Gap (Dual-Write Bug)&#xa;→ Never call kafka.send() directly in business logic!&#xa;→ Transactional Outbox row inserted in SAME Aurora ACID transaction&#xa;→ Debezium CDC tails PostgreSQL WAL → publishes reliably to Amazon MSK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#a855f7;fontColor=#e2e8f0;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="panel_fr">
+          <mxGeometry x="25" y="275" width="730" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fr4" value="4. Webhook Race / Out-of-Order / Lost Delivery&#xa;→ Webhook may beat sync HTTP response → monotonic DB guard resolves race&#xa;→ Verify HMAC-SHA256 + reject timestamp drift &gt; 5 min (replay defense)&#xa;→ Missing webhook caught by hourly PSP API Reconciliation Job" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#38bdf8;fontColor=#e2e8f0;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="panel_fr">
+          <mxGeometry x="25" y="385" width="730" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fr5" value="5. Hot Merchant / Platform Fee Account Contention&#xa;→ Updating 1 balance row at 3,000 TPS kills PostgreSQL with row lock waits!&#xa;→ Append-only ledger entries + 32–64 sharded sub-accounts&#xa;→ Async materialized balance rollups for dashboards" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#2dd4bf;fontColor=#e2e8f0;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="panel_fr">
+          <mxGeometry x="25" y="495" width="730" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fr6" value="6. AI Fraud Model Latency Spike / SageMaker Outage&#xa;→ Hard 50ms timeout + Circuit Breaker around SageMaker Real-Time Endpoint&#xa;→ Fail-Open with deterministic Rules Engine (small/trusted = ALLOW)&#xa;→ High-ticket / risky geo / velocity spike = STEP-UP to 3DS / OTP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#fbbf24;fontColor=#e2e8f0;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="panel_fr">
+          <mxGeometry x="25" y="605" width="730" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fr7" value="Tip: Open this .drawio file in VS Code (Draw.io Integration extension) or https://app.diagrams.net to edit, zoom, or export SVG/PNG!" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#172554;strokeColor=#60a5fa;fontColor=#bfdbfe;fontSize=11;fontStyle=1;" vertex="1" parent="panel_fr">
+          <mxGeometry x="25" y="715" width="730" height="45" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

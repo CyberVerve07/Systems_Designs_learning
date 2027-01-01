@@ -1,0 +1,146 @@
+<mxfile host="app.diagrams.net" modified="2027-01-01T16:30:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="payment-aws-arch" name="AWS Payment Service Architecture">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" background="#0f172a" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Payment Service System Design — AWS-Native Production Architecture (Stripe / Razorpay Scale)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#f8fafc;" vertex="1" parent="1">
+          <mxGeometry x="220" y="20" width="1200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Zero Double Charge  |  Zero Silent Money Loss  |  ACID Double-Entry Ledger  |  3,000 Peak TPS  |  &lt;30ms AI Fraud Scoring" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#94a3b8;" vertex="1" parent="1">
+          <mxGeometry x="280" y="55" width="1080" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 1: Clients & Edge -->
+        <mxCell id="grp_edge" value="1. CLIENTS &amp; EDGE SECURITY" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#38bdf8;fontStyle=1;fontSize=11;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="230" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="clients" value="Web / Mobile / Merchant SDK&#xa;(Client-Side Tokenization&#xa;No Raw PAN/CVV)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#38bdf8;fontColor=#f8fafc;fontSize=11;fontStyle=1;" vertex="1" parent="grp_edge">
+          <mxGeometry x="20" y="45" width="190" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="waf" value="CloudFront + AWS WAF&#xa;+ Shield Advanced&#xa;(Bot / Card-Testing Block)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#172554;strokeColor=#60a5fa;fontColor=#e2e8f0;fontSize=11;" vertex="1" parent="grp_edge">
+          <mxGeometry x="20" y="160" width="190" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="apigw" value="API Gateway / ALB + Envoy&#xa;(mTLS, JWT Auth,&#xa;Per-Merchant Rate Limit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#172554;strokeColor=#60a5fa;fontColor=#e2e8f0;fontSize=11;" vertex="1" parent="grp_edge">
+          <mxGeometry x="20" y="275" width="190" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="kms" value="AWS KMS + Secrets Manager&#xa;(Envelope Encryption,&#xa;PSP Key Rotation)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3b0764;strokeColor=#c084fc;fontColor=#f3e8ff;fontSize=10;" vertex="1" parent="grp_edge">
+          <mxGeometry x="20" y="380" width="190" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 2: Core Compute Plane (EKS) -->
+        <mxCell id="grp_eks" value="2. CORE PAYMENT PLANE — Amazon EKS (Multi-AZ, Zero DB Lock During PSP Call)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#22c55e;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#22c55e;fontStyle=1;fontSize=11;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="100" width="520" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="pay_api" value="Payment API &amp; Orchestrator&#xa;3-Phase Commit Separation&#xa;Idempotency + State Guard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#052e16;strokeColor=#22c55e;fontColor=#f0fdf4;fontSize=11;fontStyle=1;" vertex="1" parent="grp_eks">
+          <mxGeometry x="25" y="55" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ledger_svc" value="Double-Entry Ledger Service&#xa;SUM(Debits) == SUM(Credits)&#xa;Append-Only / Sharded Hot Accts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#052e16;strokeColor=#4ade80;fontColor=#f0fdf4;fontSize=11;" vertex="1" parent="grp_eks">
+          <mxGeometry x="25" y="170" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="webhook_svc" value="Inbound Webhook Receiver&#xa;HMAC Verify + Timestamp Check&#xa;Fast &lt;200ms Ack → SQS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#052e16;strokeColor=#4ade80;fontColor=#f0fdf4;fontSize=11;" vertex="1" parent="grp_eks">
+          <mxGeometry x="25" y="285" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="Smart Multi-PSP Router&#xa;Circuit Breaker + Retries&#xa;(psp_idempotency_key)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#14532d;strokeColor=#86efac;fontColor=#f0fdf4;fontSize=11;" vertex="1" parent="grp_eks">
+          <mxGeometry x="275" y="55" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="fraud_rule" value="AI Fraud / Risk Gateway&#xa;Rules (&lt;5ms) + Timeout 50ms&#xa;Fail-Open w/ 3DS Step-Up" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#451a03;strokeColor=#f59e0b;fontColor=#fef3c7;fontSize=11;fontStyle=1;" vertex="1" parent="grp_eks">
+          <mxGeometry x="275" y="170" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="out_webhook" value="Outbound Merchant Webhooks&#xa;HMAC Signed + Per-Merchant CB&#xa;Exp. Backoff + DLQ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#052e16;strokeColor=#4ade80;fontColor=#f0fdf4;fontSize=11;" vertex="1" parent="grp_eks">
+          <mxGeometry x="275" y="285" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="recon_note" value="Golden Rule: NEVER hold Aurora DB connection/transaction open while calling external PSP (1-4s)!" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#450a0a;strokeColor=#ef4444;fontColor=#fecaca;fontSize=11;fontStyle=1;" vertex="1" parent="grp_eks">
+          <mxGeometry x="25" y="390" width="470" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 3: AI & ML Fraud Engine -->
+        <mxCell id="grp_ai" value="3. AI / ML FRAUD &amp; RISK ENGINE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#f59e0b;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#f59e0b;fontStyle=1;fontSize=11;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="100" width="320" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="sagemaker" value="Amazon SageMaker Real-Time&#xa;XGBoost / LightGBM Ensemble&#xa;Latency: &lt;20ms p99 | SHAP Codes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#451a03;strokeColor=#fbbf24;fontColor=#fef3c7;fontSize=11;fontStyle=1;" vertex="1" parent="grp_ai">
+          <mxGeometry x="20" y="40" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_store" value="SageMaker Feature Store&#xa;Online (Redis/DDB) + Offline (S3)&#xa;Zero Training-Serving Skew" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#451a03;strokeColor=#f59e0b;fontColor=#fef3c7;fontSize=10;" vertex="1" parent="grp_ai">
+          <mxGeometry x="20" y="128" width="280" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 4: External PSPs -->
+        <mxCell id="grp_psp" value="4. EXTERNAL PSPs &amp; BANK RAILS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#f43f5e;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#f43f5e;fontStyle=1;fontSize=11;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="340" width="320" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="psp_primary" value="Primary PSP&#xa;(Stripe / Razorpay)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4c0519;strokeColor=#fb7185;fontColor=#ffe4e6;fontSize=11;fontStyle=1;" vertex="1" parent="grp_psp">
+          <mxGeometry x="20" y="45" width="130" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="psp_secondary" value="Secondary PSP&#xa;(Adyen / PayU Failover)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4c0519;strokeColor=#fb7185;fontColor=#ffe4e6;fontSize=11;" vertex="1" parent="grp_psp">
+          <mxGeometry x="170" y="45" width="130" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="bank_rails" value="Card Networks (Visa / MC) • UPI • ACH&#xa;3DS / Issuing Banks (Settlement T+1 / T+2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#f43f5e;fontColor=#fecdd3;fontSize=10;" vertex="1" parent="grp_psp">
+          <mxGeometry x="20" y="135" width="280" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 5: Data & Async Backbone -->
+        <mxCell id="grp_data" value="5. STORAGE, CACHING &amp; EVENT STREAMING BACKBONE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#a855f7;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#a855f7;fontStyle=1;fontSize=11;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="1150" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" value="ElastiCache Redis (Valkey)&#xa;Fast Idempotency, Locks,&#xa;Velocity Counters (~16 GB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4c1d95;strokeColor=#c084fc;fontColor=#f5f3ff;fontSize=11;" vertex="1" parent="grp_data">
+          <mxGeometry x="20" y="50" width="200" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="aurora" value="Amazon Aurora PostgreSQL&#xa;Multi-AZ + RDS Proxy (RPO=0)&#xa;Payments, Ledger, Outbox&#xa;Time-Partitioned Monthly" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e3a8a;strokeColor=#60a5fa;fontColor=#eff6ff;fontSize=11;fontStyle=1;" vertex="1" parent="grp_data">
+          <mxGeometry x="245" y="50" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="ddb" value="Amazon DynamoDB&#xa;Global Idempotency Keys (TTL 48h)&#xa;Cached Responses &amp; Hash&#xa;Conditional Writes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e3a8a;strokeColor=#60a5fa;fontColor=#eff6ff;fontSize=11;" vertex="1" parent="grp_data">
+          <mxGeometry x="490" y="50" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="msk" value="Debezium CDC → Amazon MSK&#xa;(Kafka Ordered Event Log)&#xa;Outbox Guarantees Zero&#xa;Dual-Write Loss" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3b0764;strokeColor=#d8b4fe;fontColor=#faf5ff;fontSize=11;" vertex="1" parent="grp_data">
+          <mxGeometry x="735" y="50" width="200" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs" value="Amazon SQS + DLQ&#xa;Retry Queues, Inbound/Outbound&#xa;Webhooks, Poison-Pill Isolation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3b0764;strokeColor=#d8b4fe;fontColor=#faf5ff;fontSize=11;" vertex="1" parent="grp_data">
+          <mxGeometry x="960" y="50" width="170" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 6: Reconciliation & Archive -->
+        <mxCell id="grp_recon" value="6. RECONCILIATION &amp; COMPLIANCE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#14b8a6;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#14b8a6;fontStyle=1;fontSize=11;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="100" width="380" height="690" as="geometry" />
+        </mxCell>
+        <mxCell id="stepfn" value="AWS Step Functions&#xa;+ ECS Batch Workers&#xa;Hourly UNKNOWN_TIMEOUT Inquiry&#xa;Daily 3-Way Reconciliation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#134e4a;strokeColor=#2dd4bf;fontColor=#f0fdfa;fontSize=11;fontStyle=1;" vertex="1" parent="grp_recon">
+          <mxGeometry x="25" y="55" width="330" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Amazon S3 (Object Lock / WORM)&#xa;PSP Settlement CSVs / MT940&#xa;5-7 Year Immutable Ledger Archive&#xa;Parquet + Glue + Athena Queries" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#134e4a;strokeColor=#2dd4bf;fontColor=#f0fdfa;fontSize=11;" vertex="1" parent="grp_recon">
+          <mxGeometry x="25" y="190" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="recon_box" value="3-Way Matching Engine&#xa;1. Internal Ledger ↔ PSP Report&#xa;2. PSP Report ↔ Bank Statement&#xa;Mismatch &gt; 0 → Page Ops / Freeze Payout" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#5eead4;fontColor=#ccfbf1;fontSize=11;" vertex="1" parent="grp_recon">
+          <mxGeometry x="25" y="330" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="obs_box" value="Observability &amp; Alerting&#xa;OpenTelemetry (Correlation ID)&#xa;CloudWatch / Prometheus / Grafana&#xa;RED Metrics + SLO Burn Alerts&#xa;PagerDuty On-Call" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#38bdf8;fontColor=#e0f2fe;fontSize=11;" vertex="1" parent="grp_recon">
+          <mxGeometry x="25" y="470" width="330" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cap_summary" value="Capacity Snapshot (Peak):&#xa;• 13M attempts/day (3,000 Peak TPS)&#xa;• 12,000 Ledger inserts/sec (4x amp)&#xa;• ~90 TB 5-yr raw → S3 cold tier&#xa;• ~552 Mbps peak net (NOT bottleneck)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#94a3b8;fontColor=#cbd5e1;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="grp_recon">
+          <mxGeometry x="25" y="600" width="330" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#38bdf8;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="clients" target="waf"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#38bdf8;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="waf" target="apigw"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#22c55e;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="apigw" target="pay_api"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#f59e0b;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="pay_api" target="fraud_rule"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#fbbf24;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="fraud_rule" target="sagemaker"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#22c55e;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="pay_api" target="router"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#f43f5e;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="router" target="psp_primary"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#f43f5e;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1" source="router" target="psp_secondary"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#22c55e;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="pay_api" target="ledger_svc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#60a5fa;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="ledger_svc" target="aurora"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#c084fc;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="pay_api" target="redis"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#60a5fa;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="pay_api" target="ddb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#d8b4fe;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="aurora" target="msk"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#d8b4fe;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="msk" target="sqs"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#fb7185;strokeWidth=2;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1" source="psp_primary" target="webhook_svc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2dd4bf;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="msk" target="s3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2dd4bf;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stepfn" target="recon_box"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#fbbf24;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1" source="msk" target="feature_store"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
